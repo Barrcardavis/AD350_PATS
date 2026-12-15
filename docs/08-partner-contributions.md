@@ -1,4 +1,4 @@
-Partner Contributions
+## Partner Contributions
 ### David Davis Contributions
 David Davis was responsible for planning, executing, documenting, and presenting the majority of the testing activities for the project.
 
