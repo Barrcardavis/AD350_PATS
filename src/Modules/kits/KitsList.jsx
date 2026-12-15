@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../services/supabaseClient";
+import { filterKits, searchKits, sortKits } from "./kitUtils";
 import "../../App.css";
+
 
 export default function KitsList() {
   const navigate = useNavigate();
@@ -32,31 +34,18 @@ export default function KitsList() {
     setCurrentPage(1);
   }, [search, filter, sortBy]);
 
-  // SEARCH
-  const searchedKits = kits.filter((k) => {
-    const term = search.toLowerCase();
-    return (
-      k.kit_id.toString().includes(term) ||
-      k.kit_revision.toLowerCase().includes(term) ||
-      k.clean_state.toLowerCase().includes(term)
-    );
-  });
+
+  // White-box testing candidate:
+// Search logic contains branches and iteration that can be tested with automated tests.
+
+ // SEARCH
+const searchedKits = searchKits(kits, search);
 
   // FILTER
-  const filteredKits =
-    filter === "all"
-      ? searchedKits
-      : searchedKits.filter((k) => k.clean_state === filter);
+const filteredKits = filterKits(searchedKits, filter);
 
   // SORT
-  const sortedKits = [...filteredKits].sort((a, b) => {
-    if (sortBy === "kit_id") return a.kit_id - b.kit_id;
-    if (sortBy === "kit_revision")
-      return a.kit_revision.localeCompare(b.kit_revision);
-    if (sortBy === "delivered_at")
-      return new Date(b.delivered_at) - new Date(a.delivered_at);
-    return 0;
-  });
+const sortedKits = sortKits(filteredKits, sortBy);
 
   // PAGINATION
   const indexOfLastItem = currentPage * itemsPerPage;
