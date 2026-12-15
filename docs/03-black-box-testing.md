@@ -11,6 +11,7 @@ State Transition Testing was used to verify behavior as kit records move between
 
 <img width="745" height="288" alt="image" src="https://github.com/user-attachments/assets/57850dd5-5bf9-43d3-87d2-2dc6c3f38e0f" />
 
+
 State Transition Testing
 States
 Pre Clean → Post Clean
@@ -21,9 +22,11 @@ Search and filter features should correctly display kits in either state.
 Invalid transitions should not occur.
 
 Black-Box Test Cases
+
 <img width="846" height="290" alt="image" src="https://github.com/user-attachments/assets/757b88c6-1bdf-4fa2-85bb-ed1d2b2da46a" />
 
 Results Summary
+
 <img width="844" height="81" alt="image" src="https://github.com/user-attachments/assets/ceb7c3c1-155a-4004-b509-c9b02d011e89" />
 
 Analysis
