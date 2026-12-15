@@ -4,11 +4,11 @@ David Davis was responsible for planning, executing, documenting, and presenting
 
 Completed responsibilities included:
 
-Test Plan development
-Static Testing
-Manual code review
-ESLint analysis
-Documentation of findings
+- Test Plan development
+- Static Testing
+   - Manual code review
+   - ESLint analysis
+   - Documentation of findings
 Black-Box Testing
 Boundary Value Analysis
 State Transition Testing
